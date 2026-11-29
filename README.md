@@ -52,7 +52,7 @@ Specific JSON/CVE Record fields that will be in the CVE Program Container are as
 
 References in the CVE Program Container maintain the same format as references in a CNA Container.
 
-The CVE Program container may contain references that have the *x_transferred* tag.  References with this tag were read from the CNA container on 7/31/2024.  This is a "one time" copy to maintain the "state" of the CNA reference list as of 7/31/2024.  CVE Program-added references after this date will not have the *x_transfered" tag.
+The CVE Program container may contain references that have the *x_transferred* tag.  References with this tag were read from the CNA container on 7/31/2024.  This is a "one time" copy to maintain the "state" of the CNA reference list as of 7/31/2024.  CVE Program-added references after this date will not have the *x_transferred* tag.
 
 In the case of new CVE records created after 7/31/2024, if no Program provided enriched data is added, there will be no CVE Program Container associated with the CVE Record. 
 
