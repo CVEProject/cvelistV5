@@ -1,0 +1,203 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-127014",
+        "assignerOrgId": "53f830b8-0a3f-465b-8143-3b8a9948e749",
+        "state": "PUBLISHED",
+        "assignerShortName": "redhat",
+        "dateReserved": "2026-11-12T09:18:00.666Z",
+        "datePublished": "2026-12-17T10:49:53.499Z",
+        "dateUpdated": "2026-12-17T10:49:53.499Z"
+    },
+    "containers": {
+        "cna": {
+            "title": "Gstreamer: gstreamer: memory corruption via crafted mov/mp4 encryption metadata",
+            "metrics": [
+                {
+                    "other": {
+                        "content": {
+                            "value": "Important",
+                            "namespace": "https://access.redhat.com/security/updates/classification/"
+                        },
+                        "type": "Red Hat severity rating"
+                    }
+                },
+                {
+                    "cvssV3_1": {
+                        "attackComplexity": "LOW",
+                        "attackVector": "NETWORK",
+                        "availabilityImpact": "HIGH",
+                        "baseScore": 8.8,
+                        "baseSeverity": "HIGH",
+                        "confidentialityImpact": "HIGH",
+                        "integrityImpact": "HIGH",
+                        "privilegesRequired": "NONE",
+                        "scope": "UNCHANGED",
+                        "userInteraction": "REQUIRED",
+                        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+                        "version": "3.1"
+                    },
+                    "format": "CVSS"
+                }
+            ],
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "A flaw was found in GStreamer. By convincing a user to open, play, or generate a thumbnail for a specially crafted MOV or MP4 media file, a remote attacker can trigger a type confusion vulnerability in the media demuxer due to conflicting encryption metadata. This issue leads to memory corruption, resulting in an application crash and Denial of Service (DoS), and may potentially allow arbitrary code execution."
+                }
+            ],
+            "affected": [
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 10",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "gstreamer1",
+                    "defaultStatus": "affected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:10"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 10",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "snapshot",
+                    "defaultStatus": "affected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:10"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 6",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "gstreamer",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:rhel_els:6"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 7",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "gstreamer",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:rhel_els:7"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 7",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "gstreamer1",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:rhel_els:7"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 8",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "gstreamer1",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:8"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 8",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "mingw-gstreamer1",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:8"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 9",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "gstreamer1",
+                    "defaultStatus": "affected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:9"
+                    ]
+                }
+            ],
+            "references": [
+                {
+                    "url": "https://access.redhat.com/security/cve/CVE-2026-127014",
+                    "tags": [
+                        "vdb-entry",
+                        "x_refsource_REDHAT"
+                    ]
+                },
+                {
+                    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2572298",
+                    "name": "RHBZ#2572298",
+                    "tags": [
+                        "issue-tracking",
+                        "x_refsource_REDHAT"
+                    ]
+                },
+                {
+                    "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/5350"
+                },
+                {
+                    "url": "https://gstreamer.freedesktop.org/security/sa-2026-0103.html"
+                }
+            ],
+            "datePublic": "2026-12-17T00:00:00.000Z",
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "cweId": "CWE-843",
+                            "description": "Access of Resource Using Incompatible Type",
+                            "lang": "en",
+                            "type": "CWE"
+                        }
+                    ]
+                }
+            ],
+            "x_redhatCweChain": "CWE-843: Access of Resource Using Incompatible Type",
+            "workarounds": [
+                {
+                    "lang": "en",
+                    "value": "Disable the affected GStreamer isomp4 plugin if MOV or MP4 playback and encoding are not required.\n\nTo disable the plugin, rename or move the shared library file:\n```\nmv /usr/lib64/gstreamer-1.0/libgstisomp4.so /usr/lib64/gstreamer-1.0/libgstisomp4.so.disabled\n```\n(On 32-bit architectures, use `/usr/lib/gstreamer-1.0/libgstisomp4.so`).\n\nCaveats:\nDisabling this plugin prevents GStreamer-based applications from demuxing (qtdemux) or muxing (qtmux) QuickTime and MP4 media formats. Running applications that utilize GStreamer and active desktop sessions must be restarted for the plugin changes to take effect. If disabling the plugin is not feasible, avoid opening untrusted media files or streaming media from unverified sources."
+                }
+            ],
+            "timeline": [
+                {
+                    "lang": "en",
+                    "time": "2026-11-10T00:00:00.000Z",
+                    "value": "Reported to Red Hat."
+                },
+                {
+                    "lang": "en",
+                    "time": "2026-12-17T00:00:00.000Z",
+                    "value": "Made public."
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "value": "Red Hat would like to thank Sebastian Dröge for reporting this issue."
+                }
+            ],
+            "providerMetadata": {
+                "orgId": "53f830b8-0a3f-465b-8143-3b8a9948e749",
+                "shortName": "redhat",
+                "dateUpdated": "2026-12-17T10:49:53.499Z"
+            },
+            "x_generator": {
+                "engine": "cvelib 1.8.0"
+            }
+        }
+    }
+}
