@@ -1,0 +1,106 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-128977",
+        "assignerOrgId": "a6d3dc9e-0591-4a13-bce7-0f5b31ff6158",
+        "state": "PUBLISHED",
+        "assignerShortName": "ENISA",
+        "dateReserved": "2026-11-13T13:48:09.132Z",
+        "datePublished": "2026-12-18T21:21:13.683Z",
+        "dateUpdated": "2026-12-18T21:21:13.683Z"
+    },
+    "containers": {
+        "cna": {
+            "providerMetadata": {
+                "orgId": "a6d3dc9e-0591-4a13-bce7-0f5b31ff6158",
+                "shortName": "ENISA",
+                "dateUpdated": "2026-12-18T21:21:13.683Z"
+            },
+            "title": "Use-After-Free in NXP Vivante/Galcore GPU Kernel Driver (DRM/Galcore Bridge) Allows Local Privilege Escalation on Android i.MX Platforms",
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "lang": "en",
+                            "cweId": "CWE-416",
+                            "description": "CWE-416",
+                            "type": "CWE"
+                        }
+                    ]
+                }
+            ],
+            "affected": [
+                {
+                    "vendor": "NXP",
+                    "product": "Vivante/Galcore kernel driver",
+                    "versions": [
+                        {
+                            "status": "affected",
+                            "version": "0",
+                            "lessThanOrEqual": "6.4.11.p3",
+                            "versionType": "semver"
+                        }
+                    ],
+                    "defaultStatus": "unaffected"
+                }
+            ],
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "Use-after-free in the NXP Vivante/Galcore GPU kernel\ndriver's DRM/Galcore bridge may allow a local low-privileged attacker to\nrelease video memory prematurely through the DRM interface, potentially\nresulting in arbitrary kernel memory modification and privilege escalation. The\naffected code is built only when gcdENABLE_DRM is enabled, a setting\nintended for Android configurations of NXP i.MX SoCs that integrate a Vivante\nGPU. \n\nAffected versions: 6.4.11.p3 and before. Fixed in version\n6.4.11.p4.",
+                    "supportingMedia": [
+                        {
+                            "type": "text/html",
+                            "base64": false,
+                            "value": "<p>Use-after-free in the NXP Vivante/Galcore GPU kernel\ndriver's DRM/Galcore bridge may allow a local low-privileged attacker to\nrelease video memory prematurely through the DRM interface, potentially\nresulting in arbitrary kernel memory modification and privilege escalation. The\naffected code is&nbsp;built only when gcdENABLE_DRM is enabled, a setting\nintended for Android&nbsp;configurations of NXP i.MX SoCs that integrate a Vivante\nGPU.&nbsp;<br><br>Affected versions: 6.4.11.p3 and before. Fixed in version\n6.4.11.p4.</p>"
+                        }
+                    ]
+                }
+            ],
+            "references": [
+                {
+                    "url": "https://github.com/nxp-imx/imx-manifest/blob/imx-linux-wrynose/GraphicsChangeLog",
+                    "tags": [
+                        "release-notes"
+                    ]
+                }
+            ],
+            "metrics": [
+                {
+                    "format": "CVSS",
+                    "scenarios": [
+                        {
+                            "lang": "en",
+                            "value": "GENERAL"
+                        }
+                    ],
+                    "cvssV3_1": {
+                        "version": "3.1",
+                        "attackVector": "LOCAL",
+                        "attackComplexity": "LOW",
+                        "privilegesRequired": "LOW",
+                        "userInteraction": "NONE",
+                        "scope": "UNCHANGED",
+                        "confidentialityImpact": "HIGH",
+                        "integrityImpact": "HIGH",
+                        "availabilityImpact": "HIGH",
+                        "baseSeverity": "HIGH",
+                        "baseScore": 7.8,
+                        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+                    }
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "value": "Yuu",
+                    "type": "finder"
+                }
+            ],
+            "x_generator": {
+                "engine": "Vulnogram 1.0.5"
+            }
+        }
+    }
+}
