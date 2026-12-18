@@ -1,0 +1,180 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-13085",
+        "assignerOrgId": "53f830b8-0a3f-465b-8143-3b8a9948e749",
+        "state": "PUBLISHED",
+        "assignerShortName": "redhat",
+        "dateReserved": "2026-06-23T18:44:03.791Z",
+        "datePublished": "2026-12-18T20:58:18.248Z",
+        "dateUpdated": "2026-12-18T20:58:18.248Z"
+    },
+    "containers": {
+        "cna": {
+            "title": "Packagekit: packagekit: classic dnf upgradesystem distro_id path traversal allows local privilege escalation",
+            "metrics": [
+                {
+                    "other": {
+                        "content": {
+                            "value": "Important",
+                            "namespace": "https://access.redhat.com/security/updates/classification/"
+                        },
+                        "type": "Red Hat severity rating"
+                    }
+                },
+                {
+                    "cvssV3_1": {
+                        "attackComplexity": "LOW",
+                        "attackVector": "LOCAL",
+                        "availabilityImpact": "HIGH",
+                        "baseScore": 7.8,
+                        "baseSeverity": "HIGH",
+                        "confidentialityImpact": "HIGH",
+                        "integrityImpact": "HIGH",
+                        "privilegesRequired": "LOW",
+                        "scope": "UNCHANGED",
+                        "userInteraction": "NONE",
+                        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                        "version": "3.1"
+                    },
+                    "format": "CVSS"
+                }
+            ],
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "A flaw was found in PackageKit when used with the classic DNF backend. UpgradeSystem does not validate the caller-supplied distro_id before using it as release_ver in root-owned cache paths under /var/cache/PackageKit. A local unprivileged user can supply path-traversal sequences (for example ../) so that cache and download operations occur in an attacker-prepared directory. Combined with transactions that skip Polkit authorization when ONLY_DOWNLOAD or SIMULATE is set, librepo can follow an attacker-controlled symlink and write package bytes to an arbitrary root-owned path, enabling local privilege escalation. On distributions whose repository configuration interpolates $releasever into metalink URLs, the same unchecked value can also redirect metadata fetches."
+                }
+            ],
+            "affected": [
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 10",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "PackageKit",
+                    "defaultStatus": "affected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:10"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 6",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "PackageKit",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:rhel_els:6"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 7",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "compat-PackageKit08",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:rhel_els:7"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 7",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "PackageKit",
+                    "defaultStatus": "unaffected",
+                    "cpes": [
+                        "cpe:/o:redhat:rhel_els:7"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 8",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "PackageKit",
+                    "defaultStatus": "affected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:8"
+                    ]
+                },
+                {
+                    "vendor": "Red Hat",
+                    "product": "Red Hat Enterprise Linux 9",
+                    "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+                    "packageName": "PackageKit",
+                    "defaultStatus": "affected",
+                    "cpes": [
+                        "cpe:/o:redhat:enterprise_linux:9"
+                    ]
+                }
+            ],
+            "references": [
+                {
+                    "url": "https://access.redhat.com/security/cve/CVE-2026-13085",
+                    "tags": [
+                        "vdb-entry",
+                        "x_refsource_REDHAT"
+                    ]
+                },
+                {
+                    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2470782",
+                    "name": "RHBZ#2470782",
+                    "tags": [
+                        "issue-tracking",
+                        "x_refsource_REDHAT"
+                    ]
+                },
+                {
+                    "url": "https://github.com/PackageKit/PackageKit/security/advisories/GHSA-gmhf-fxfx-m2w9"
+                }
+            ],
+            "datePublic": "2026-12-18T17:57:16.259Z",
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "cweId": "CWE-22",
+                            "description": "Improper Limitation of a Pathname to a Restricted Directory",
+                            "lang": "en",
+                            "type": "CWE"
+                        }
+                    ]
+                }
+            ],
+            "x_redhatCweChain": "CWE-22: Improper Limitation of a Pathname to a Restricted Directory",
+            "workarounds": [
+                {
+                    "lang": "en",
+                    "value": "Until a fixed package is available, mask packagekit.service and packagekit-offline-update.service, or install a Polkit rule that denies org.freedesktop.packagekit.* for unprivileged users. Disabling PackageKit may affect desktop/software-update workflows."
+                }
+            ],
+            "timeline": [
+                {
+                    "lang": "en",
+                    "time": "2026-05-11T20:27:44.000Z",
+                    "value": "Reported to Red Hat."
+                },
+                {
+                    "lang": "en",
+                    "time": "2026-12-18T17:57:16.259Z",
+                    "value": "Made public."
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "value": "Red Hat would like to thank AISLE Research, Adam Simuntis, and ozgun kultekin (wakefield) for reporting this issue."
+                }
+            ],
+            "providerMetadata": {
+                "orgId": "53f830b8-0a3f-465b-8143-3b8a9948e749",
+                "shortName": "redhat",
+                "dateUpdated": "2026-12-18T20:58:18.248Z"
+            },
+            "x_generator": {
+                "engine": "cvelib 1.8.0"
+            }
+        }
+    }
+}
