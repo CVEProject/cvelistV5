@@ -1,0 +1,112 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-155041",
+        "assignerOrgId": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+        "state": "PUBLISHED",
+        "assignerShortName": "CPANSec",
+        "dateReserved": "2026-12-17T12:35:11.147Z",
+        "datePublished": "2026-12-18T00:01:48.277Z",
+        "dateUpdated": "2026-12-18T00:01:48.277Z"
+    },
+    "containers": {
+        "cna": {
+            "affected": [
+                {
+                    "collectionURL": "https://cpan.org/modules",
+                    "defaultStatus": "unaffected",
+                    "modules": [
+                        "Template::Stash"
+                    ],
+                    "packageName": "Template-Toolkit",
+                    "packageURL": "pkg:cpan/Template-Toolkit",
+                    "programFiles": [
+                        "lib/Template/Stash.pm",
+                        "xs/Stash.xs"
+                    ],
+                    "programRoutines": [
+                        {
+                            "name": "Template::Stash::_dotop"
+                        },
+                        {
+                            "name": "Template::Stash::_assign"
+                        },
+                        {
+                            "name": "dotop"
+                        },
+                        {
+                            "name": "assign"
+                        }
+                    ],
+                    "repo": "https://github.com/abw/Template2",
+                    "versions": [
+                        {
+                            "lessThan": "3.107",
+                            "status": "affected",
+                            "version": "0",
+                            "versionType": "custom"
+                        }
+                    ]
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "type": "finder",
+                    "value": "Anthropic's OSS Scanner"
+                }
+            ],
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names.\n\nTemplate::Stash stores template variables and resolves dotted variable names, calling object methods by name.\n\nBoth the Perl and the XS stash call a variable's item as a method of the object without refusing names that contain \"::\". Perl resolves such a name in the named package, so a method name such as File::Path::remove_tree calls that function with the template's arguments. Calling can() from a template also returns a code reference to a method whose name starts with an underscore, which the template can then call although the stash refuses such methods.\n\nA template author can call any function loaded in the process, such as deleting directories with File::Path."
+                }
+            ],
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "cweId": "CWE-470",
+                            "description": "CWE-470 Use of Externally-Controlled Input to Select Classes or Code",
+                            "lang": "en",
+                            "type": "CWE"
+                        }
+                    ]
+                }
+            ],
+            "providerMetadata": {
+                "orgId": "9b29abf9-4ab0-4765-b253-1875cd9b441e",
+                "shortName": "CPANSec",
+                "dateUpdated": "2026-12-18T00:01:48.277Z"
+            },
+            "references": [
+                {
+                    "tags": [
+                        "patch"
+                    ],
+                    "url": "https://github.com/abw/Template2/commit/330ed319c5d64f79060bf2948f322f4f85b53c01.patch"
+                },
+                {
+                    "tags": [
+                        "release-notes"
+                    ],
+                    "url": "https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes"
+                }
+            ],
+            "solutions": [
+                {
+                    "lang": "en",
+                    "value": "Upgrade to Template-Toolkit 3.107 or later."
+                }
+            ],
+            "source": {
+                "discovery": "UNKNOWN"
+            },
+            "title": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names",
+            "x_generator": {
+                "engine": "cpansec-cna-tool 0.1"
+            }
+        }
+    }
+}
