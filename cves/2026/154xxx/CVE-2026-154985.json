@@ -1,0 +1,126 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-154985",
+        "assignerOrgId": "88ee5874-cf24-4952-aea0-31affedb7ff2",
+        "state": "PUBLISHED",
+        "assignerShortName": "Gitea",
+        "dateReserved": "2026-12-18T07:46:17.181Z",
+        "datePublished": "2026-12-18T22:12:59.347Z",
+        "dateUpdated": "2026-12-18T22:12:59.347Z"
+    },
+    "containers": {
+        "cna": {
+            "providerMetadata": {
+                "orgId": "88ee5874-cf24-4952-aea0-31affedb7ff2",
+                "shortName": "Gitea",
+                "dateUpdated": "2026-12-18T22:12:59.347Z"
+            },
+            "title": "Gitea blocked user keeps repository collaborator access",
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "When a Gitea user or organization blocked a user, the blocked user's collaborations on the blocker's repositories were removed in pages of 25, but every other page was skipped. A blocked user who had been a collaborator on more than 25 repositories of the blocking owner kept their read, write or admin access to the skipped repositories, including private ones, while the block was reported as successful. Stars, watches and issue assignments were left behind in the same way. Blocking now removes all collaborations, stars, watches and issue assignments between the two accounts."
+                }
+            ],
+            "affected": [
+                {
+                    "vendor": "Gitea",
+                    "product": "Gitea",
+                    "packageName": "gitea.dev",
+                    "defaultStatus": "unaffected",
+                    "versions": [
+                        {
+                            "version": "1.22.0",
+                            "status": "affected",
+                            "lessThan": "28.5.0",
+                            "versionType": "semver"
+                        }
+                    ]
+                }
+            ],
+            "references": [
+                {
+                    "url": "https://github.com/go-gitea/gitea/security/advisories/GHSA-vpmc-c96f-hmx5",
+                    "name": "GitHub Security Advisory GHSA-vpmc-c96f-hmx5",
+                    "tags": [
+                        "vendor-advisory"
+                    ]
+                },
+                {
+                    "url": "https://github.com/go-gitea/gitea/pull/40781",
+                    "name": "Fix: go-gitea/gitea pull request #40781",
+                    "tags": [
+                        "patch"
+                    ]
+                },
+                {
+                    "url": "https://github.com/go-gitea/gitea/pull/40819",
+                    "name": "Fix backport to release/v28: go-gitea/gitea pull request #40819",
+                    "tags": [
+                        "patch"
+                    ]
+                },
+                {
+                    "url": "https://blog.gitea.com/release-of-28.5.0/",
+                    "name": "Gitea 28.5.0 release announcement",
+                    "tags": [
+                        "release-notes"
+                    ]
+                },
+                {
+                    "url": "https://github.com/go-gitea/gitea/releases/tag/v28.5.0",
+                    "name": "go-gitea/gitea v28.5.0 release",
+                    "tags": [
+                        "release-notes"
+                    ]
+                }
+            ],
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "lang": "en",
+                            "type": "CWE",
+                            "cweId": "CWE-459",
+                            "description": "CWE-459: Incomplete Cleanup"
+                        }
+                    ]
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "value": "https://github.com/percpyc",
+                    "type": "reporter"
+                },
+                {
+                    "lang": "en",
+                    "value": "https://github.com/kjungi704",
+                    "type": "reporter"
+                },
+                {
+                    "lang": "en",
+                    "value": "https://github.com/jtjisgod",
+                    "type": "analyst"
+                },
+                {
+                    "lang": "en",
+                    "value": "https://github.com/01-2",
+                    "type": "analyst"
+                },
+                {
+                    "lang": "en",
+                    "value": "https://github.com/jhcho715",
+                    "type": "analyst"
+                },
+                {
+                    "lang": "en",
+                    "value": "https://github.com/lunny",
+                    "type": "remediation developer"
+                }
+            ]
+        }
+    }
+}
