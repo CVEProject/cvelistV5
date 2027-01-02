@@ -1,0 +1,159 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-153042",
+        "assignerOrgId": "cc1ad9ee-3454-478d-9317-d3e869d708bc",
+        "state": "PUBLISHED",
+        "assignerShortName": "canonical",
+        "dateReserved": "2026-12-15T21:39:44.361Z",
+        "datePublished": "2026-12-18T15:11:03.426Z",
+        "dateUpdated": "2026-12-18T19:02:36.631Z"
+    },
+    "containers": {
+        "cna": {
+            "title": "Insufficient session expiration in client access revocation in LXD",
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "lang": "en",
+                            "cweId": "CWE-613",
+                            "description": "CWE-613 Insufficient session expiration",
+                            "type": "CWE"
+                        }
+                    ]
+                }
+            ],
+            "impacts": [
+                {
+                    "capecId": "CAPEC-122",
+                    "descriptions": [
+                        {
+                            "lang": "en",
+                            "value": "CAPEC-122 Privilege Abuse"
+                        }
+                    ]
+                }
+            ],
+            "affected": [
+                {
+                    "vendor": "Canonical",
+                    "product": "LXD",
+                    "platforms": [
+                        "Linux"
+                    ],
+                    "collectionURL": "https://canonical.com/lxd",
+                    "packageName": "lxd",
+                    "repo": "https://github.com/canonical/lxd",
+                    "versions": [
+                        {
+                            "status": "affected",
+                            "version": "4.0.0",
+                            "lessThan": "6.10.5",
+                            "versionType": "semver"
+                        }
+                    ],
+                    "defaultStatus": "affected"
+                }
+            ],
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "Insufficient session expiration in client access revocation in LXD allows a client whose access has been removed or narrowed to keep an existing console or exec session open, or allow an in-progress backup or migration to run to completion, via ongoing sessions and operations that are not terminated on revocation."
+                }
+            ],
+            "references": [
+                {
+                    "url": "https://github.com/canonical/lxd/security/advisories/GHSA-3x8v-rg54-577c",
+                    "tags": [
+                        "vendor-advisory"
+                    ]
+                },
+                {
+                    "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377",
+                    "tags": [
+                        "vendor-advisory"
+                    ]
+                }
+            ],
+            "metrics": [
+                {
+                    "format": "CVSS",
+                    "scenarios": [
+                        {
+                            "lang": "en",
+                            "value": "GENERAL"
+                        }
+                    ],
+                    "cvssV3_1": {
+                        "version": "3.1",
+                        "attackVector": "NETWORK",
+                        "attackComplexity": "HIGH",
+                        "privilegesRequired": "LOW",
+                        "userInteraction": "NONE",
+                        "scope": "UNCHANGED",
+                        "confidentialityImpact": "LOW",
+                        "integrityImpact": "LOW",
+                        "availabilityImpact": "NONE",
+                        "baseSeverity": "MEDIUM",
+                        "baseScore": 4.2,
+                        "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N"
+                    }
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "value": "Stéphane Graber",
+                    "type": "reporter"
+                }
+            ],
+            "source": {
+                "discovery": "EXTERNAL"
+            },
+            "providerMetadata": {
+                "orgId": "cc1ad9ee-3454-478d-9317-d3e869d708bc",
+                "shortName": "canonical",
+                "dateUpdated": "2026-12-18T17:03:36.259Z"
+            },
+            "x_generator": {
+                "engine": "cvelib 1.8.0"
+            }
+        },
+        "adp": [
+            {
+                "metrics": [
+                    {
+                        "other": {
+                            "type": "ssvc",
+                            "content": {
+                                "id": "CVE-2026-153042",
+                                "role": "CISA Coordinator",
+                                "options": [
+                                    {
+                                        "Exploitation": "none"
+                                    },
+                                    {
+                                        "Automatable": "no"
+                                    },
+                                    {
+                                        "Technical Impact": "partial"
+                                    }
+                                ],
+                                "version": "2.0.3",
+                                "timestamp": "2026-12-18T18:53:53.362348Z"
+                            }
+                        }
+                    }
+                ],
+                "title": "CISA ADP Vulnrichment",
+                "providerMetadata": {
+                    "orgId": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                    "shortName": "CISA-ADP",
+                    "dateUpdated": "2026-12-18T19:02:36.631Z"
+                }
+            }
+        ]
+    }
+}

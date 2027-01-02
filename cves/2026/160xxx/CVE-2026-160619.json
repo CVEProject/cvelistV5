@@ -1,0 +1,185 @@
+{
+    "dataType": "CVE_RECORD",
+    "dataVersion": "5.2",
+    "cveMetadata": {
+        "cveId": "CVE-2026-160619",
+        "assignerOrgId": "eb41dac7-0af8-4f84-9f6d-0272772514f4",
+        "state": "PUBLISHED",
+        "assignerShortName": "PaperCut",
+        "dateReserved": "2026-12-27T22:11:27.970Z",
+        "datePublished": "2026-12-28T23:17:01.480Z",
+        "dateUpdated": "2026-12-31T04:55:49.003Z"
+    },
+    "containers": {
+        "cna": {
+            "providerMetadata": {
+                "orgId": "eb41dac7-0af8-4f84-9f6d-0272772514f4",
+                "shortName": "PaperCut",
+                "dateUpdated": "2026-12-28T23:17:01.480Z"
+            },
+            "datePublic": "2026-12-28T23:00:00.000Z",
+            "problemTypes": [
+                {
+                    "descriptions": [
+                        {
+                            "lang": "en",
+                            "cweId": "CWE-502",
+                            "description": "CWE-502 Deserialization of untrusted data",
+                            "type": "CWE"
+                        }
+                    ]
+                }
+            ],
+            "affected": [
+                {
+                    "vendor": "PaperCut",
+                    "product": "NG, MF",
+                    "platforms": [
+                        "Windows",
+                        "Linux",
+                        "MacOS"
+                    ],
+                    "versions": [
+                        {
+                            "status": "affected",
+                            "version": "0",
+                            "lessThan": "26.0.8",
+                            "versionType": "semver"
+                        },
+                        {
+                            "status": "affected",
+                            "version": "0",
+                            "lessThan": "25.0.15",
+                            "versionType": "semver"
+                        }
+                    ],
+                    "defaultStatus": "unaffected"
+                }
+            ],
+            "descriptions": [
+                {
+                    "lang": "en",
+                    "value": "Under some circumstances, a PaperCut MF device integration will deserialize untrusted data.\nThis allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server.",
+                    "supportingMedia": [
+                        {
+                            "type": "text/html",
+                            "base64": false,
+                            "value": "Under some circumstances, a PaperCut MF device integration will deserialize untrusted data.<br>This allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server."
+                        }
+                    ]
+                }
+            ],
+            "references": [
+                {
+                    "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+                }
+            ],
+            "metrics": [
+                {
+                    "format": "CVSS",
+                    "scenarios": [
+                        {
+                            "lang": "en",
+                            "value": "GENERAL"
+                        }
+                    ],
+                    "cvssV4_0": {
+                        "attackVector": "NETWORK",
+                        "attackComplexity": "LOW",
+                        "attackRequirements": "PRESENT",
+                        "privilegesRequired": "NONE",
+                        "userInteraction": "NONE",
+                        "vulnConfidentialityImpact": "HIGH",
+                        "subConfidentialityImpact": "NONE",
+                        "vulnIntegrityImpact": "HIGH",
+                        "subIntegrityImpact": "NONE",
+                        "vulnAvailabilityImpact": "HIGH",
+                        "subAvailabilityImpact": "NONE",
+                        "exploitMaturity": "NOT_DEFINED",
+                        "Safety": "NOT_DEFINED",
+                        "Automatable": "NOT_DEFINED",
+                        "Recovery": "NOT_DEFINED",
+                        "valueDensity": "NOT_DEFINED",
+                        "vulnerabilityResponseEffort": "NOT_DEFINED",
+                        "providerUrgency": "NOT_DEFINED",
+                        "version": "4.0",
+                        "baseSeverity": "CRITICAL",
+                        "baseScore": 9.2,
+                        "vectorString": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+                    }
+                }
+            ],
+            "credits": [
+                {
+                    "lang": "en",
+                    "value": "Aharon Shuvax",
+                    "type": "reporter"
+                }
+            ],
+            "source": {
+                "discovery": "UNKNOWN"
+            },
+            "x_generator": {
+                "engine": "Vulnogram 1.0.5"
+            }
+        },
+        "adp": [
+            {
+                "metrics": [
+                    {
+                        "other": {
+                            "type": "ssvc",
+                            "content": {
+                                "timestamp": "2026-12-28T00:00:00+00:00",
+                                "options": [
+                                    {
+                                        "Exploitation": "active"
+                                    },
+                                    {
+                                        "Automatable": "yes"
+                                    },
+                                    {
+                                        "Technical Impact": "total"
+                                    }
+                                ],
+                                "role": "CISA Coordinator",
+                                "version": "2.0.3",
+                                "id": "CVE-2026-160619"
+                            }
+                        }
+                    },
+                    {
+                        "other": {
+                            "type": "kev",
+                            "content": {
+                                "dateAdded": "2026-12-30",
+                                "reference": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160619"
+                            }
+                        }
+                    }
+                ],
+                "references": [
+                    {
+                        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160619",
+                        "tags": [
+                            "government-resource"
+                        ]
+                    }
+                ],
+                "title": "CISA ADP Vulnrichment",
+                "providerMetadata": {
+                    "orgId": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+                    "shortName": "CISA-ADP",
+                    "dateUpdated": "2026-12-31T04:55:49.003Z"
+                },
+                "timeline": [
+                    {
+                        "time": "2026-12-30T00:00:00.000Z",
+                        "lang": "en",
+                        "value": "CVE-2026-160619 added to CISA KEV"
+                    }
+                ]
+            }
+        ]
+    }
+}
